@@ -1,0 +1,47 @@
+Un puntatore è una variabile che contiene un indirizzo di memoria, es. int *p punta a un int.
+
+&x restituisce l'indirizzo di x. *p
+
+*p dereferenzia p e accede al valore puntato.
+
+Tipo del puntatore deve corrispondere al tipo dell'oggetto puntato
+Corretto per puntatore a stringa (literal): char *n = "s";
+
+n è un puntatore al primo carattere della stringa literal.
+La string literal è in memoria di sola lettura: modificare n[0] = 'x' è
+undefined behavoior(crasha)
+metti la variabile const.
+Se vuoi puntare a un singolo char:
+
+char c = 's'; char *p = &c; → *p è 's' 
+*p = 'x' modifica c.
+
+// STRING LITERAL
+- Una string literal ("ciao") è una stringa costante in memoria read-only
+- Non può essere modificata (crash)
+- Occupa n+1 bytes (caratteri + '\0')
+Esempio:
+const char *str = "ciao";    // corretto: const per literal
+// str[0] = 'C';            // CRASH: non modificabile
+
+// PUNTATORI A VARIABILI VS LITERAL
+- Puntatori a variabili: OK modificare
+char c = 'A';
+char d = 'B';
+char *pc = &c;    // punta a variabile: modificabile
+*pc = 'B';        // OK: modifica c
+Se scrivi pc = 'b' è un errore perché:
+
+Stai tentando di assegnare un carattere ('b' di tipo char) direttamente a un puntatore (pc di tipo char *)
+I tipi non corrispondono: un puntatore si aspetta un indirizzo di memoria, non un valore char
+quindi puoi modificare l'indirizzo a cui punta cosi:
+pc = &d
+se fai *pc = &d stai modificando il valore puntato,non l'indirizzo
+
+- Puntatori a literal: NO modifiche
+const char *s = "hello";  // punta a literal read-only
+// *s = 'H';             // CRASH: non modificabile
+
+// ARRAY VS PUNTATORI
+char arr[] = "hello";     // crea copia modificabile
+arr[0] = 'H';            // OK: array è modificabile
