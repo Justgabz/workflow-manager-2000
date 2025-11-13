@@ -74,6 +74,26 @@ static int read_file(const char *filepath) {
     fclose(f);
     return 0;
 }
+// helper per leggere una chiave da file
+static int read_key_file(const char *filepath, char *key, size_t keysize) {
+    FILE *f = fopen(filepath, "r");
+    if (!f) return -1;
+    
+    // Legge la prima riga del file
+    if (fgets(key, keysize, f) == NULL) {
+        fclose(f);
+        return -1;
+    }
+    
+    // Rimuove il carattere newline se presente
+    size_t len = strlen(key);
+    if (len > 0 && key[len-1] == '\n') {
+        key[len-1] = '\0';
+    }
+    
+    fclose(f);
+    return 0;
+}
 
 // helper per riconoscere percorsi assoluti (semplice)
 static int is_absolute_path(const char *s) {
@@ -129,6 +149,21 @@ int main(void)
     char dir[512];     // unico buffer riutilizzato per input (file o directory)
     //char dir = local_dir + path o file ---> percorso completo
     char other[512];    // buffer temporaneo per rename / nuovo nome
+
+    char geminai_key[128]; // buffer per la chiave geminai
+
+        //ci ha gia pensato build_path_snprintf a mettere insieme i pezzi del path in file
+        //indiscriminatamente se l'if è vero o falso
+        if (build_path_snprintf(local_dir, "geminai_key.txt", file, sizeof(file), sep) != 0) {
+            fprintf(stderr, "Path too long\n");
+        } else if (read_key_file(file, geminai_key, sizeof(geminai_key)) != 0) {
+            fprintf(stderr, "Failed to read geminai key file\n");
+        } else {
+            printf("Geminai key loaded successfully\n");
+        }
+
+        
+
 
     while (option != 0)
     {
